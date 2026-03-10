@@ -1,0 +1,234 @@
+/* ================= BODY ================= */
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+
+  background: linear-gradient(-45deg, #6f8fbd, #89a7d3, #5f7fb0, #7ea1d9);
+  background-size: 400% 400%;
+  animation: gradientBG 12s ease infinite;
+  min-height: 100vh;
+}
+
+/* Animated Background */
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+/* ================= MAIN CONTAINER ================= */
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+
+/* ================= FORM (GLASS EFFECT) ================= */
+
+.note-create-form {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 60px;
+  border-radius: 20px;
+  width: 520px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.note-create-form h2 {
+  color: white;
+  margin-bottom: 40px;
+  font-size: 28px;
+  letter-spacing: 1px;
+}
+
+
+/* ================= FLOATING INPUT ================= */
+
+.input-group {
+  position: relative;
+  margin-bottom: 35px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 18px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  background: rgba(255, 255, 255, 0.9);
+  transition: 0.3s;
+}
+
+/* Label */
+.input-group label {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  font-size: 15px;
+  color: #666;
+  pointer-events: none;
+  transition: 0.3s;
+}
+
+/* Floating animation */
+.input-group input:focus + label,
+.input-group input:valid + label {
+  top: -10px;
+  left: 12px;
+  font-size: 12px;
+  color: #4a6cf7;
+  background: white;
+  padding: 0 6px;
+  border-radius: 6px;
+}
+
+
+/* ================= FORM BUTTON ================= */
+
+.note-create-form button {
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  border: none;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  background: linear-gradient(45deg, #4a6cf7, #6a82fb);
+  color: white;
+  transition: 0.3s;
+}
+
+.note-create-form button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(74, 108, 247, 0.4);
+}
+
+
+/* ================= NOTES SECTION ================= */
+
+.notes-container {
+  margin-top: 60px;
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 80%;
+}
+
+
+/* ================= NOTE CARD (GLASS STYLE) ================= */
+
+.note-card {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 25px;
+  width: 280px;
+  border-radius: 18px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  transition: 0.3s;
+  color: white;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.note-card:hover {
+  transform: translateY(-8px);
+}
+
+.note-card h3 {
+  margin: 0 0 10px 0;
+  font-size: 20px;
+}
+
+.note-card p {
+  font-size: 14px;
+  opacity: 0.9;
+  margin-bottom: 20px;
+}
+
+
+/* ================= BUTTON GROUP ================= */
+
+.note-card button {
+  margin-top: 8px;
+  width: fit-content;
+}
+
+
+/* ================= DELETE BUTTON ================= */
+
+.delete-btn {
+  background: linear-gradient(45deg, #ff4d4f, #ff7875);
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.delete-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(255, 77, 79, 0.4);
+}
+
+.delete-btn:active {
+  transform: scale(0.95);
+}
+
+
+/* ================= UPDATE BUTTON ================= */
+
+.update-btn {
+  background: linear-gradient(45deg, #00c6ff, #0072ff);
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-left: 10px;
+}
+
+.update-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 114, 255, 0.4);
+}
+
+.update-btn:active {
+  transform: scale(0.95);
+}
+
+/* Button Row Inside Card */
+.note-card .btn-group {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+/* Make buttons equal width */
+.note-card .btn-group button {
+  flex: 1;
+}
